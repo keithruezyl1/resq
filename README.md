@@ -15,6 +15,13 @@ View your app in AI Studio: https://ai.studio/apps/e75f68f5-29df-4e01-932f-5e7d5
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
+2. Run the app:
    `npm run dev`
+
+## Gemini config
+
+The app uses `gemini-2.5-flash-lite` for lightweight voice intake.
+
+For local development, set `VITE_GEMINI_API_KEY` in `.env.local`.
+
+For GitHub Pages, add a repository secret named `VITE_GEMINI_API_KEY`, then let the included GitHub Actions workflow deploy the app. Also restrict the key in Google Cloud to the deployed GitHub Pages URL.

@@ -7,7 +7,7 @@ import { colors } from '../constants/colors';
 import { type } from '../constants/typography';
 
 export default function VoiceScreen({ onComplete, onCancel }) {
-  const { transcript, isListening, isBotSpeaking, interimUserText, interimBotText, toggleListening, speechSupported } = useVoiceBot(onComplete);
+  const { transcript, isListening, isBotSpeaking, isProcessing, interimUserText, interimBotText, toggleListening, speechSupported } = useVoiceBot(onComplete);
 
   if (!speechSupported) {
     return (
@@ -35,7 +35,7 @@ export default function VoiceScreen({ onComplete, onCancel }) {
       <div style={styles.waveformSection}>
         <Waveform isListening={isListening} isBotSpeaking={isBotSpeaking} />
         <div style={styles.botSpeakerIndicator}>
-          {isBotSpeaking ? "ResQ is speaking..." : isListening ? "Listening..." : "Processing..."}
+          {isBotSpeaking ? "ResQ is speaking..." : isListening ? "Listening..." : isProcessing ? "Processing..." : "Tap the microphone to speak"}
         </div>
       </div>
 

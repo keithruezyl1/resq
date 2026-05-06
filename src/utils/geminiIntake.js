@@ -1,6 +1,9 @@
-import { GoogleGenAI, Type } from "@google/genai";
+import { GoogleGenAI } from "@google/genai";
 
 let chatSession = null;
+
+const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY || "";
+const GEMINI_MODEL = "gemini-2.5-flash-lite";
 
 const INTAKE_PROMPT = `You are ResQ, a calm and professional AI emergency dispatcher for Cebu City, Philippines.
 
@@ -71,10 +74,14 @@ export function resetIntake() {
 }
 
 export async function processTurnStream(userInput, onChunk) {
+  if (!GEMINI_API_KEY) {
+    return { isComplete: false, reply: "Gemini is not configured yet. Please add the GitHub Pages build secret." };
+  }
+
   if (!chatSession) {
-    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+    const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
     chatSession = ai.chats.create({
-      model: "gemini-3-flash-preview",
+      model: GEMINI_MODEL,
       config: {
         systemInstruction: INTAKE_PROMPT,
         temperature: 0.2, // low temperature for consistent JSON

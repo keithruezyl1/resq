@@ -1,0 +1,6 @@
+{
+  "name": "ResQ",
+  "description": "Voice-first AI emergency response bot for Cebu City residents",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": []
+}
